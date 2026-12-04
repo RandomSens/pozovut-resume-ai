@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+.next/
+*.db
+backend/evals/out/
+
+# macOS / IDE / builds
+.DS_Store
+.idea/
+.ruff_cache/
+*.tsbuildinfo
+CLAUDE.md
+design/

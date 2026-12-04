@@ -1,0 +1,20 @@
+# Caddy сам получает и продлевает TLS-сертификат Let's Encrypt для {$DOMAIN}.
+# ЮKassa шлёт вебхуки только на HTTPS; Telegram Login Widget тоже требует домен.
+{$DOMAIN} {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
